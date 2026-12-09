@@ -4,6 +4,8 @@
 
 This Go sidecar provides PowerDNS with an HTTP endpoint for checking whether a RabbitMQ node is ready to serve clients. Some load balancers keep their listening port open even when the RabbitMQ node behind them is unavailable, so checking the port alone cannot confirm that the node is ready. The gate polls the node independently and answers from its last completed check, returning HTTP `503` when the result is missing or too old to use.
 
+*Written by an LLM from [spec.md](spec.md) and reviewed by a human.*
+
 ## Features
 
 - **Independent polling.** Readiness requests reuse one result. A slow probe delays the next probe, so requests to RabbitMQ never overlap.
