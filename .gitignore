@@ -1,0 +1,23 @@
+# Go build outputs
+skills-lock.json
+.agents/
+.claude/
+
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test outputs
+*.test
+*.out
+coverage.html
+
+# Local tooling and editor files
+.DS_Store
+.idea/
+.vscode/
+
+COMMIT_TASK

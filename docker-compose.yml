@@ -1,0 +1,21 @@
+# Local RabbitMQ used to exercise the readiness gate by hand.
+# The gate itself runs on the host and polls the published management port.
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: cluster-readiness-gate-rabbitmq
+    hostname: rabbitmq-local
+    ports:
+      # Management API — the port the readiness gate polls.
+      - "127.0.0.1:15672:15672"
+      # AMQP, handy for pointing a real client at the node.
+      - "127.0.0.1:5672:5672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
